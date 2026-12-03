@@ -61,7 +61,7 @@ const services = [
         <li data-reveal style={`--i: ${i % 3}`}>
           <a href={s.href} class="svc-card group">
             <span class="svc-icon">
-              <Icon name={s.icon} class="size-7 text-white" />
+              <Icon name={s.icon} class="size-7 text-void" />
             </span>
             <h3 class="svc-title">{s.title}</h3>
             <p class="svc-text">{s.text}</p>
@@ -105,10 +105,11 @@ const services = [
   .svc-title {
     margin-top: 1.75rem;
     font-family: var(--font-display);
-    font-size: 2.1rem;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: 0.02em;
+    font-stretch: 125%;
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
     color: var(--color-ink-deep);
     transition: color 0.4s ease;
@@ -135,22 +136,21 @@ const services = [
     transition: color 0.4s ease;
   }
 
-  /* Hover / keyboard focus: the card fills with the brand blue. */
+  /* Hover / keyboard focus: the card fills with Ember (#FF5A1F) and Void (#08080A) text (6.4:1). */
   .svc-card:hover,
   .svc-card:focus-visible {
-    /* Deeper than --color-brand so white text passes 4.5:1. */
-    background-color: #0b5fd0;
+    background-color: #ff5a1f;
     transform: translateY(-6px);
-    box-shadow: 0 20px 30px -12px rgb(20 118 235 / 0.45);
+    box-shadow: 0 20px 30px -12px rgb(255 90 31 / 0.35);
   }
 
   .svc-card:hover .svc-icon,
   .svc-card:focus-visible .svc-icon {
-    background-color: rgb(255 255 255 / 0.18);
+    background-color: rgb(8 8 10 / 0.14);
   }
 
   .svc-card:hover :is(.svc-title, .svc-text, .svc-more),
   .svc-card:focus-visible :is(.svc-title, .svc-text, .svc-more) {
-    color: #fff;
+    color: #08080a;
   }
 </style>

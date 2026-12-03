@@ -14,87 +14,91 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Webfluence design system, taken from the "Nexera" design.
+  Webfluence Brand Moodboard design system ("Thermal" — Ember-led, no Blue).
 
-  Two themes, light by default. Tall condensed Bebas Neue headlines, Inter
-  for everything else, cards and pill buttons. Light: pale grey page, white
-  cards, black headlines (Nexera's light mode). Dark (html.dark): black
-  page, #2D3748 cards, white text. The theme toggle in the navbar switches
-  html.dark; the choice is remembered (localStorage "theme").
+  Dark by default: Void (#08080A) base, Graphite (#1C1C21) cards, Bone
+  (#F3EFE9) text, Ember (#FF5A1F) primary accent & Full Stop, Molten
+  (#C8240A) & Flare (#FF9466) support. Light mode uses Bone (#F3EFE9) as
+  the page ground with Molten (#C8240A) accents (4.9:1 contrast).
 
-  The accent is the Webfluence brand blue, tuned per theme so text passes
-  4.5:1 contrast. `slate-*`, `blue-*` and older role names are mapped per
-  theme so older markup adapts without edits.
+  Headlines: Archivo Expanded Black (800, wdth 125%), uppercase, tight
+  0.92 leading. Body & labels: Helvetica Neue / Inter.
 */
 @theme {
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-black: #000;
-  --color-white: #fff;
-  --color-off-white: #f8f9fb;
+  --color-black: #08080a;
+  --color-white: #ffffff;
+  --color-off-white: #f3efe9;
 
-  /* Theme roles (light values; dark values are set under html.dark) */
-  --color-page: #f1f3f6;
-  --color-accent: #0b5fd0; /* brand blue, deep enough for text on light */
-  --color-on-accent: #ffffff;
-  --color-ink: #2d3748; /* body text */
-  --color-ink-deep: #000000; /* headings, strongest text */
-  --color-muted: #4a5568; /* secondary text */
+  /* Named moodboard tokens */
+  --color-void: #08080a;
+  --color-graphite: #1c1c21;
+  --color-bone: #f3efe9;
+  --color-ember: #ff5a1f;
+  --color-molten: #c8240a;
+  --color-flare: #ff9466;
+
+  /* Theme roles (light/Bone values; dark/Void values are set under html.dark) */
+  --color-page: #f3efe9;
+  --color-accent: #c8240a; /* Molten: 4.9:1 on Bone */
+  --color-on-accent: #f3efe9;
+  --color-ink: #2a2a30; /* body text */
+  --color-ink-deep: #08080a; /* Void headings */
+  --color-muted: #585860; /* secondary text */
   --color-card: #ffffff;
-  --color-card-2: #e5e7eb; /* inputs, pills, tabs */
-  --color-panel: #e5e7eb; /* footer, bands */
-  --color-btn: #000000; /* primary pill */
-  --color-btn-fg: #ffffff;
+  --color-card-2: #e5e0d8; /* inputs, borders, tabs */
+  --color-panel: #e8e2d9; /* bands */
+  --color-btn: #08080a; /* primary CTA on light */
+  --color-btn-fg: #f3efe9;
   --color-logo-card: #ffffff;
-  /* Navbar and footer: the hero's "Marketing" blue (same in both themes;
-     white text on it is 5.9:1). */
-  --color-bar: #0b5fd0;
-  --color-glass: rgb(255 255 255 / 0.6);
-  --color-glass-line: rgb(255 255 255 / 0.85);
+  --color-bar: #08080a; /* Void navbar and footer */
+  --color-glass: rgb(243 239 233 / 0.78);
+  --color-glass-line: rgb(8 8 10 / 0.12);
 
-  --color-brand: #1476eb; /* buttons, icon tiles */
-  --color-brand-bright: #0b5fd0;
-  --color-brand-deep: #0a4fae;
-  --color-lagoon: #01a4ca;
+  --color-brand: #ff5a1f; /* Ember */
+  --color-brand-bright: #ff9466; /* Flare */
+  --color-brand-deep: #c8240a; /* Molten */
+  --color-lagoon: #ff9466; /* Flare (replaces lagoon/cyan) */
   --color-leaf: #15803d;
-  --color-sky: #7cc4ff;
-  --color-ice: #e3f2fb;
-  --color-frost: #f1f3f6;
-  --color-mist: #e5e7eb;
-  --color-fog: #f8f9fb;
-  --color-line: #e2e6ec;
-  --color-coal: #1a202c;
-  --color-night: #000000;
+  --color-sky: #ffc7a6; /* Ember gradient highlight */
+  --color-ice: #fceae3;
+  --color-frost: #f3efe9;
+  --color-mist: #e5e0d8;
+  --color-fog: #faf8f5;
+  --color-line: #dfd9d0;
+  --color-coal: #1c1c21;
+  --color-night: #08080a;
 
-  --color-slate-50: #f8f9fb;
-  --color-slate-100: #f1f3f6;
-  --color-slate-200: #e2e6ec;
-  --color-slate-300: #cbd2db;
-  --color-slate-400: #8b95a5;
-  --color-slate-500: #4a5568;
-  --color-slate-600: #3f4a5c;
-  --color-slate-700: #2d3748;
-  --color-slate-800: #1f2733;
-  --color-slate-900: #111827;
-  --color-slate-950: #000000;
+  --color-slate-50: #faf8f5;
+  --color-slate-100: #f3efe9;
+  --color-slate-200: #e5e0d8;
+  --color-slate-300: #cfc8bd;
+  --color-slate-400: #8e8982;
+  --color-slate-500: #585860;
+  --color-slate-600: #3d3d44;
+  --color-slate-700: #2a2a30;
+  --color-slate-800: #1c1c21;
+  --color-slate-900: #111115;
+  --color-slate-950: #08080a;
 
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdcfd;
-  --color-blue-300: #8fc2fb;
-  --color-blue-400: #4fa2f7;
-  --color-blue-500: #2b8cff;
-  --color-blue-600: #1476eb;
-  --color-blue-700: #1476eb;
-  --color-blue-800: #0a5fcc;
-  --color-blue-900: #0b4a9c;
-  --color-blue-950: #08254b;
+  /* Legacy blue-* scale remapped to Ember/Molten/Flare (no blue) */
+  --color-blue-50: #fff4ef;
+  --color-blue-100: #ffe4d6;
+  --color-blue-200: #ffc7a6;
+  --color-blue-300: #ff9466;
+  --color-blue-400: #ff7440;
+  --color-blue-500: #ff5a1f;
+  --color-blue-600: #ff5a1f;
+  --color-blue-700: #e04612;
+  --color-blue-800: #c8240a;
+  --color-blue-900: #991b07;
+  --color-blue-950: #450b03;
 
   --font-sans:
-    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Bebas Neue', 'Inter', ui-sans-serif, sans-serif;
-  /* Labels use Inter, set uppercase and tracked where they appear. */
-  --font-mono: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    'Helvetica Neue', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo', 'Inter', ui-sans-serif, sans-serif;
+  --font-mono: 'Helvetica Neue', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   --radius-chip: 10px;
 
@@ -102,54 +106,54 @@
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
-/* Dark theme (Nexera's default look). */
+/* Dark theme (Void default from the Webfluence Brand Moodboard). */
 html.dark {
   color-scheme: dark;
 
-  --color-page: #000000;
-  --color-accent: #5aa8ff; /* passes 4.5:1 on black and on the grey cards */
-  --color-on-accent: #000000;
-  --color-ink: #d1d5db;
-  --color-ink-deep: #ffffff;
-  --color-muted: #9ca3af;
-  --color-card: #2d3748;
-  --color-card-2: #4a5568;
-  --color-panel: #1a202c;
-  --color-btn: #ffffff;
-  --color-btn-fg: #000000;
-  --color-logo-card: #e5e7eb;
-  --color-glass: rgb(26 32 44 / 0.55);
-  --color-glass-line: rgb(255 255 255 / 0.1);
+  --color-page: #08080a; /* Void */
+  --color-accent: #ff5a1f; /* Ember */
+  --color-on-accent: #08080a; /* Void on Ember (6.4:1) */
+  --color-ink: #d4cfc7; /* muted Bone */
+  --color-ink-deep: #f3efe9; /* Bone */
+  --color-muted: #9a958e;
+  --color-card: #1c1c21; /* Graphite */
+  --color-card-2: #2a2a31;
+  --color-panel: #111115;
+  --color-btn: #f3efe9; /* Bone primary CTA */
+  --color-btn-fg: #08080a; /* Void text on Bone CTA */
+  --color-logo-card: #f3efe9;
+  --color-glass: rgb(28 28 33 / 0.72);
+  --color-glass-line: rgb(243 239 233 / 0.1);
 
-  --color-brand-bright: #5aa8ff;
-  --color-brand-deep: #8cc4ff;
+  --color-brand-bright: #ff9466;
+  --color-brand-deep: #c8240a;
   --color-leaf: #34d399;
-  --color-ice: #1a202c;
-  --color-frost: #000000;
-  --color-mist: #1a202c;
-  --color-fog: #111111;
-  --color-line: #2d3748;
+  --color-ice: #1c1c21;
+  --color-frost: #08080a;
+  --color-mist: #1c1c21;
+  --color-fog: #111115;
+  --color-line: #2a2a31;
 
-  --color-slate-50: #0d0d0d;
-  --color-slate-100: #141820;
-  --color-slate-200: #2d3748;
-  --color-slate-300: #4a5568;
-  --color-slate-400: #718096;
-  --color-slate-500: #9ca3af;
-  --color-slate-600: #b4bac4;
-  --color-slate-700: #d1d5db;
-  --color-slate-800: #e5e7eb;
-  --color-slate-900: #f3f4f6;
+  --color-slate-50: #0c0c0f;
+  --color-slate-100: #141418;
+  --color-slate-200: #2a2a31;
+  --color-slate-300: #3d3d46;
+  --color-slate-400: #76726c;
+  --color-slate-500: #9a958e;
+  --color-slate-600: #b8b3ab;
+  --color-slate-700: #d4cfc7;
+  --color-slate-800: #e7e2da;
+  --color-slate-900: #f3efe9;
   --color-slate-950: #ffffff;
 
-  --color-blue-50: #0b1a2e;
-  --color-blue-100: #0e2440;
-  --color-blue-200: #143766;
-  --color-blue-300: #1d4f91;
-  --color-blue-400: #2b6fd0;
-  --color-blue-800: #5aa8ff;
-  --color-blue-900: #8cc4ff;
-  --color-blue-950: #cfe6ff;
+  --color-blue-50: #1f0d08;
+  --color-blue-100: #2e120a;
+  --color-blue-200: #4d1b0d;
+  --color-blue-300: #7c2810;
+  --color-blue-400: #c8240a;
+  --color-blue-800: #ff5a1f;
+  --color-blue-900: #ff9466;
+  --color-blue-950: #ffc7a6;
 }
 
 @theme inline {
@@ -195,26 +199,28 @@ html.dark {
       color 0.5s ease-in-out;
   }
 
-  /* Bebas Neue is capitals-only, so headlines read as uppercase. */
+  /* Archivo Expanded Black for headlines (moodboard typography). */
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: 0.95;
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    text-transform: uppercase;
     color: var(--color-ink-deep);
   }
 
   h3,
   h4 {
     font-family: var(--font-sans);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--color-ink-deep);
   }
 
   ::selection {
-    background: rgb(20 118 235 / 0.25);
+    background: rgb(255 90 31 / 0.25);
     color: var(--color-ink-deep);
   }
 
@@ -305,15 +311,14 @@ html.dark {
   color: var(--color-accent);
 }
 
-/* Small label: accent, uppercase, with a short bar underneath. */
+/* Small label: accent, sentence case, with a short bar underneath. */
 @utility eyebrow {
   display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  line-height: 1.5;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--color-accent);
 
   &::after {
@@ -405,21 +410,23 @@ html.dark {
   }
 }
 
-/* Section title scale from the design: 2.5rem / 3rem / 3.75rem. */
+/* Section title scale: Archivo Expanded Black, tight leading. */
 @utility section-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2.5rem;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   color: var(--color-ink-deep);
 
   @media (min-width: 640px) {
-    font-size: 3rem;
+    font-size: 2.75rem;
   }
 
   @media (min-width: 1024px) {
-    font-size: 3.75rem;
+    font-size: 3.5rem;
   }
 }
 
@@ -492,7 +499,7 @@ html.js [data-reveal].is-in {
   transition: opacity 0.4s ease;
   background: radial-gradient(
     18rem 18rem at var(--mx) var(--my),
-    rgb(59 155 255 / 0.12),
+    rgb(255 90 31 / 0.12),
     transparent 70%
   );
 }
@@ -525,26 +532,26 @@ html.js [data-reveal].is-in {
 /* `.dark .cs` theme without !important.                               */
 /* ------------------------------------------------------------------ */
 :root body .cs.cs.cs {
-  --cs-ink: #000000;
-  --cs-ink-2: #2d3748;
-  --cs-accent: #0b5fd0;
-  --cs-accent-deep: #0a4fae;
-  --cs-line: rgb(0 0 0 / 0.1);
+  --cs-ink: #08080a;
+  --cs-ink-2: #2a2a30;
+  --cs-accent: #c8240a;
+  --cs-accent-deep: #991b07;
+  --cs-line: rgb(8 8 10 / 0.12);
   --cs-glass: #ffffff;
-  --cs-glass-rim: #e2e6ec;
-  --cs-shadow: 0 4px 8px rgb(0 0 0 / 0.08);
+  --cs-glass-rim: #e5e0d8;
+  --cs-shadow: 0 4px 8px rgb(8 8 10 / 0.08);
   background: var(--color-page);
 }
 
 :root.dark body .cs.cs.cs {
-  --cs-ink: #ffffff;
-  --cs-ink-2: #d1d5db;
-  --cs-accent: #5aa8ff;
-  --cs-accent-deep: #8cc4ff;
-  --cs-line: rgb(255 255 255 / 0.12);
-  --cs-glass: #2d3748;
-  --cs-glass-rim: #4a5568;
-  --cs-shadow: 0 10px 15px rgb(0 0 0 / 0.2);
+  --cs-ink: #f3efe9;
+  --cs-ink-2: #d4cfc7;
+  --cs-accent: #ff5a1f;
+  --cs-accent-deep: #ff9466;
+  --cs-line: rgb(243 239 233 / 0.12);
+  --cs-glass: #1c1c21;
+  --cs-glass-rim: #2a2a31;
+  --cs-shadow: 0 10px 15px rgb(0 0 0 / 0.35);
   background: var(--color-page);
 }
 
@@ -565,22 +572,42 @@ body .cs .cs-btn-primary.cs-btn-primary {
   box-shadow: none;
 }
 
-/* The light button in the case-study CTA band keeps readable blue text. */
+/* The light button in the case-study CTA band keeps readable Void text. */
 body .cs .cs-btn-light.cs-btn-light {
-  color: #000;
+  color: #08080a;
 }
 
 body .cs .cs-btn-primary.cs-btn-primary:hover {
   background: var(--color-brand);
-  color: #fff;
+  color: #08080a;
   transform: translateY(-2px);
 }
 
-/* Bebas Neue has one weight; a bolder request makes the browser fake it. */
+body .cs .cs-num.cs-num {
+  background: #ff5a1f;
+  color: #08080a;
+  box-shadow: none;
+}
+
+body .cs .cs-partner.cs-partner {
+  background: linear-gradient(150deg, #1c1c21, #08080a);
+  color: #f3efe9;
+  border: 1px solid rgb(255 90 31 / 0.35);
+}
+
+body .cs .cs-cta.cs-cta {
+  background:
+    radial-gradient(40rem 20rem at 90% 0%, rgb(255 90 31 / 0.35), transparent 60%),
+    linear-gradient(150deg, #1c1c21, #08080a);
+  color: #f3efe9;
+  border: 1px solid rgb(243 239 233 / 0.12);
+}
+
 :root body .cs.cs.cs :is(h1, h2) {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 body .cs .cs-wrap.cs-wrap {
