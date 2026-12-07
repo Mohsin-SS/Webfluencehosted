@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import Comparison from '@sections/Comparison.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
 import {
@@ -68,6 +69,19 @@ const features = {
     },
   ],
 };
+
+const comparison = [
+  { typical: 'Reports rankings and traffic', us: 'Reports the leads and sales that search brings in' },
+  { typical: 'Hands you a list of technical issues', us: 'Fixes them: the same team builds and maintains websites' },
+  { typical: 'Generic content written for volume', us: 'Content planned around what your customers search for' },
+  { typical: 'Account managers you rarely hear from', us: 'A Lahore team you can call, in English or Urdu' },
+];
+
+const audit = {
+  title: 'Get a free SEO audit',
+  subTitle: 'Send us your website and we will show you what is holding it back on Google, with the fixes that matter most. Free, with no obligation, and back to you within 3 working days.',
+  cta: { text: 'Request your free audit', href: '/contact?service=Free%20SEO%20audit' },
+};
 ---
 
 <BaseLayout seo={seo} schema={schema}>
@@ -77,7 +91,9 @@ const features = {
 
   <FeatureColumns {...features} />
 
+  <Comparison rows={comparison} />
+
   <FAQ items={pageFaqs} />
 
-  <CTA />
+  <CTA {...audit} />
 </BaseLayout>

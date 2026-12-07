@@ -8,6 +8,8 @@ import { softwareServices, marketingServices, products } from '@/data/site';
 // the Meta Pixel count it as a lead. To deliver enquiries without the email
 // app, point the form at a form service (e.g. Formspree) instead.
 const options = [
+  'Free SEO audit',
+  'Free marketing audit',
   ...marketingServices.map(s => s.title),
   ...softwareServices.map(s => s.title),
   ...products.map(p => p.title),
@@ -62,6 +64,10 @@ const label = 'mb-2 block text-left text-sm font-bold text-slate-700';
     document.querySelectorAll<HTMLFormElement>('form[data-mailto]').forEach(form => {
       if (form.dataset.ready) return;
       form.dataset.ready = '1';
+      // Pre-select the service from ?service= (used by the free-audit buttons).
+      const wanted = new URLSearchParams(location.search).get('service');
+      const select = form.querySelector<HTMLSelectElement>('select[name="service"]');
+      if (wanted && select && [...select.options].some(o => o.value === wanted)) select.value = wanted;
       form.addEventListener('submit', event => {
         event.preventDefault();
         const data = new FormData(form);

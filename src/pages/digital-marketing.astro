@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import Comparison from '@sections/Comparison.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
 import {
@@ -68,6 +69,19 @@ const features = {
     },
   ],
 };
+
+const comparison = [
+  { typical: 'Reports clicks, reach and followers', us: 'Reports purchases and leads, checked against your own sales records' },
+  { typical: 'Keeps spending while the numbers stall', us: 'Changes course when the number you care about is not moving' },
+  { typical: 'Sends leads to a website someone else built', us: 'Can also build the website, CRM or WhatsApp automation leads land in' },
+  { typical: 'Account managers you rarely hear from', us: 'A Lahore team you can call, in English or Urdu' },
+];
+
+const audit = {
+  title: 'Get a free marketing audit',
+  subTitle: 'Tell us about your ads, website and goals. We will review what is working, what is wasting budget and what we would change first. Free, with no obligation, and back to you within 3 working days.',
+  cta: { text: 'Request your free audit', href: '/contact?service=Free%20marketing%20audit' },
+};
 ---
 
 <BaseLayout seo={seo} schema={schema}>
@@ -77,7 +91,9 @@ const features = {
 
   <FeatureColumns {...features} />
 
+  <Comparison rows={comparison} />
+
   <FAQ items={pageFaqs} />
 
-  <CTA />
+  <CTA {...audit} />
 </BaseLayout>
