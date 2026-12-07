@@ -415,7 +415,8 @@ html.dark {
   font-family: var(--font-display);
   font-stretch: 125%;
   font-weight: 800;
-  font-size: 2.25rem;
+  /* Long words ("CONVERSATIONS,") must fit a 360px phone. */
+  font-size: min(2.25rem, 7.6vw);
   line-height: 0.92;
   letter-spacing: -0.01em;
   text-transform: uppercase;

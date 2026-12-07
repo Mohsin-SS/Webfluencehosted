@@ -30,7 +30,7 @@ const {
   <div class="page-glow" aria-hidden="true"></div>
   <div class="wrap relative py-16 text-center sm:py-24 lg:py-28">
     {eyebrow && <p class="eyebrow eyebrow-center" data-reveal>{eyebrow}</p>}
-    <h1 class="page-title mx-auto mt-6 max-w-5xl" data-reveal style="--i: 1">{title}</h1>
+    <h1 class="page-title mx-auto mt-6 max-w-6xl" data-reveal style="--i: 1">{title}</h1>
     <p class="mx-auto mt-7 max-w-3xl text-lg leading-[1.7] text-slate-500 sm:text-xl" data-reveal style="--i: 2">
       {lead}
     </p>
@@ -62,19 +62,20 @@ const {
 
 <style>
   .page-title {
-    font-size: 3rem;
+    /* Long words ("PERFORMANCE", "OPTIMIZATION") must fit a 360px phone. */
+    font-size: min(3rem, 8vw);
     line-height: 0.9;
   }
 
   @media (min-width: 640px) {
     .page-title {
-      font-size: 4.5rem;
+      font-size: min(4.5rem, 8vw);
     }
   }
 
   @media (min-width: 1024px) {
     .page-title {
-      font-size: clamp(5rem, 7vw, 7.5rem);
+      font-size: clamp(5rem, 7vw, 6.75rem);
     }
   }
 

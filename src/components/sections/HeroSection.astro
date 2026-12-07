@@ -41,7 +41,8 @@ import Button from '@ui/Button.astro';
     font-family: var(--font-display);
     font-stretch: 125%;
     font-weight: 800;
-    font-size: 2.75rem;
+    /* "PERFORMANCE" must fit a 360px phone. */
+    font-size: min(2.75rem, 8.2vw);
     line-height: 0.9;
     letter-spacing: -0.01em;
     margin: 0;
@@ -49,7 +50,7 @@ import Button from '@ui/Button.astro';
 
   @media (min-width: 640px) {
     .hero-title {
-      font-size: 4.25rem;
+      font-size: min(4.25rem, 8.2vw);
     }
   }
 
