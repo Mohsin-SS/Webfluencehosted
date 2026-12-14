@@ -177,6 +177,7 @@ export const clients: Client[] = [
   { name: 'Modus', logo: '/logos/modus-1.avif' },
   { name: 'Maktron Consultant', logo: '/logos/maktron.png' },
   { name: 'AHM Developers', logo: '/logos/ahm-developers.png' },
+  { name: 'Klovou', logo: '/logos/klovou.png', scale: 1.3 },
 ];
 
 export const supportLinks: ServiceLink[] = [
