@@ -52,6 +52,7 @@ content, software development, web development, SEO.
 - Modus
 - Maktron Consultant
 - AHM Developers
+- Klovou
 
 ## Case studies
 
