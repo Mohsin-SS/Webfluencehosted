@@ -53,6 +53,7 @@ content, software development, web development, SEO.
 - Maktron Consultant
 - AHM Developers
 - Klovou
+- Charzo
 
 ## Case studies
 
