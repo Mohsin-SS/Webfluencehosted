@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import RelatedLinks from '@sections/RelatedLinks.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
 import {
@@ -37,7 +38,7 @@ const schema = [
 ];
 const hero = {
   eyebrow: 'CRM development',
-  title: 'CRM Solutions',
+  title: 'CRM Development Company in Lahore',
   lead: 'Webfluence builds custom CRM systems that put every lead and customer in one place. Track each enquiry through your pipeline, automate follow-ups and see what is converting.',
   cta: { text: 'Start your project', href: '/contact' },
   icon: 'portfolio',
@@ -110,6 +111,8 @@ const features = {
       />
     </div>
   </section>
+
+  <RelatedLinks path="/crm" />
 
   <FAQ items={pageFaqs} />
 

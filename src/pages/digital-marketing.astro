@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import RelatedLinks from '@sections/RelatedLinks.astro';
 import Comparison from '@sections/Comparison.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
@@ -38,7 +39,7 @@ const schema = [
 ];
 const hero = {
   eyebrow: 'Performance marketing',
-  title: 'Digital Marketing & Performance',
+  title: 'Performance Marketing Agency in Lahore',
   lead: 'Webfluence is a digital marketing agency in Lahore that runs Google Ads, Meta Ads, SEO and creative, measured on leads and sales. For Adoro (ECS) it grew monthly sales by 57%.',
   cta: { text: 'Start your campaign', href: '/contact' },
   icon: 'cursorRays',
@@ -92,6 +93,8 @@ const audit = {
   <FeatureColumns {...features} />
 
   <Comparison rows={comparison} />
+
+  <RelatedLinks path="/digital-marketing" />
 
   <FAQ items={pageFaqs} />
 

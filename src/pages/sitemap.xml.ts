@@ -32,13 +32,21 @@ function pathFromFile(file: string): string {
   return path === '' ? '/' : path;
 }
 
+/** URL -> last modified date, for pages that have a real one. */
+const lastmod = new Map<string, string>();
+
 async function collectionPaths(
   name: 'articles' | 'reference',
   base: string
 ): Promise<string[]> {
   try {
     const entries = await getCollection(name);
-    return entries.map(entry => `${base}/${entry.id}`);
+    return entries.map(entry => {
+      const path = `${base}/${entry.id}`;
+      const date = entry.data.updated ?? entry.data.date;
+      lastmod.set(canonicalUrl(path), date.toISOString().slice(0, 10));
+      return path;
+    });
   } catch {
     return [];
   }
@@ -71,7 +79,12 @@ export const GET: APIRoute = async () => {
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}
+${urls
+  .map(url => {
+    const date = lastmod.get(url);
+    return `  <url><loc>${url}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+  })
+  .join('\n')}
 </urlset>
 `;
 

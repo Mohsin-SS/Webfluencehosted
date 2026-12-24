@@ -12,6 +12,8 @@ const articles = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.date(),
+    /** Set when the text is meaningfully revised; shown to search engines. */
+    updated: z.date().optional(),
     /** Tie-breaker for articles published on the same date (lower first). */
     order: z.number().optional(),
   }),
@@ -26,6 +28,8 @@ const reference = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.date(),
+    /** Set when the text is meaningfully revised; shown to search engines. */
+    updated: z.date().optional(),
     order: z.number().optional(),
   }),
 });

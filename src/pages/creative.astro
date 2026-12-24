@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import RelatedLinks from '@sections/RelatedLinks.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
 import {
@@ -37,7 +38,7 @@ const schema = [
 ];
 const hero = {
   eyebrow: 'Creative & media content',
-  title: 'Creative & Branding',
+  title: 'Creative & Branding Agency in Lahore',
   lead: 'Webfluence designs brand identities, UI/UX and content, from graphics and video to social media posts, so your business looks consistent everywhere.',
   cta: { text: 'Start your project', href: '/contact' },
   icon: 'lightbulb',
@@ -76,6 +77,8 @@ const features = {
   <ClientLogos />
 
   <FeatureColumns {...features} />
+
+  <RelatedLinks path="/creative" />
 
   <FAQ items={pageFaqs} />
 

@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import RelatedLinks from '@sections/RelatedLinks.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
 import {
@@ -37,7 +38,7 @@ const schema = [
 ];
 const hero = {
   eyebrow: 'WhatsApp automation',
-  title: 'WhatsApp Chatbot',
+  title: 'WhatsApp Chatbot Development in Pakistan',
   lead: 'Webfluence builds AI WhatsApp chatbots that answer customers 24/7, take orders and log every conversation in your CRM.',
   cta: { text: 'Start your project', href: '/contact' },
   icon: 'chatBubble',
@@ -76,6 +77,8 @@ const features = {
   <ClientLogos />
 
   <FeatureColumns {...features} />
+
+  <RelatedLinks path="/whatsapp-chatbot" />
 
   <FAQ items={pageFaqs} />
 

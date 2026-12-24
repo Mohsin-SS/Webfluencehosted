@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import RelatedLinks from '@sections/RelatedLinks.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
 import {
@@ -76,6 +77,8 @@ const features = {
   <ClientLogos />
 
   <FeatureColumns {...features} />
+
+  <RelatedLinks path="/products/construction-price-estimator" />
 
   <FAQ items={pageFaqs} />
 

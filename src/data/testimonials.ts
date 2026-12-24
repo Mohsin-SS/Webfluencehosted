@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
       'Before Webfluence, our leads were scattered across WhatsApp chats and spreadsheets. Now everything lives in one CRM, and the AI performance tracking shows us exactly how each counselor is doing. Mohsin’s team understood our workflow better than we expected.',
     initials: 'AL',
     rating: 5,
-    logo: '/logos/times-consultant.png',
+    logo: '/logos/times-consultant.webp',
     company: 'Times Consultant',
   },
   {
@@ -36,7 +36,7 @@ export const testimonials: Testimonial[] = [
       'The AI car customiser was a complex idea and honestly we weren’t sure it could be done properly. Mohsin and his team built it, integrated it into our store, and our customers love playing with it.',
     initials: 'MH',
     rating: 5,
-    logo: '/logos/the-carology.png',
+    logo: '/logos/the-carology.webp',
     company: 'The Carology',
   },
   {
@@ -56,7 +56,7 @@ export const testimonials: Testimonial[] = [
       'We’ve partnered with Webfluence on multiple projects and it’s always smooth. They’re quick, reliable, and Momin is someone you can actually pick up the phone to. Rare in this industry.',
     initials: 'AK',
     rating: 5,
-    logo: '/logos/slap-media.png',
+    logo: '/logos/slap-media.webp',
     company: 'Slap Media',
   },
   {
@@ -76,7 +76,7 @@ export const testimonials: Testimonial[] = [
       'Webfluence took over our social media and the quality of inquiries improved noticeably. Good team, clear communication, and they genuinely care about results.',
     initials: 'RK',
     rating: 5,
-    logo: '/logos/property-linkers.png',
+    logo: '/logos/property-linkers.webp',
     company: 'Property Linkers',
   },
 ];

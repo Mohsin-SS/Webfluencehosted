@@ -12,7 +12,7 @@ export const business = {
   logo: `${SITE_URL}/icon-512.png`,
   image: `${SITE_URL}/social-webfluence.png`,
   email: 'info@webfluence.tech',
-  phone: '+92 324 4477757',
+  phone: '+92 321 7555516',
   address: {
     streetAddress: 'CCA 2, DHA Phase 6',
     addressLocality: 'Lahore',
@@ -63,7 +63,7 @@ export const meta = {
 /** One-line address, as shown in the footer. */
 export const addressLine = `${business.address.streetAddress}, ${business.address.addressLocality}, Pakistan`;
 
-/** E.164 phone number for tel: links and schema, e.g. +923244477757. */
+/** E.164 phone number for tel: links and schema, e.g. +923217555516. */
 export const phoneE164 = business.phone.replace(/[^+\d]/g, '');
 
 /**

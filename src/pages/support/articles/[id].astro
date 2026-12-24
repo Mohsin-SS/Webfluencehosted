@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layout/BaseLayout.astro';
+import RelatedLinks from '@sections/RelatedLinks.astro';
 import { SITE_URL } from '@/data/business';
 import type { WithContext, Thing } from 'schema-dts';
 import { formatDate } from '@utils/utils';
@@ -50,6 +51,7 @@ const schema: WithContext<Thing> = {
   name: post.data.title,
   description: post.data.description,
   datePublished: post.data.date.toISOString().slice(0, 10),
+  dateModified: (post.data.updated ?? post.data.date).toISOString().slice(0, 10),
   inLanguage: 'en',
   author: org,
   publisher: org,
@@ -88,7 +90,7 @@ const schema: WithContext<Thing> = {
             <li
               class="relative inline-block pe-6 before:absolute before:end-2 before:top-1/2 before:size-1 before:-translate-y-1/2 before:rounded-full before:bg-slate-300 last:pe-0 last-of-type:before:hidden"
             >
-              {formatDate(post.data.date)}
+              {post.data.updated ? `Updated ${formatDate(post.data.updated)}` : formatDate(post.data.date)}
             </li>
             <li
               class="relative inline-block pe-6 before:absolute before:end-2 before:top-1/2 before:size-1 before:-translate-y-1/2 before:rounded-full before:bg-slate-300 last:pe-0 last-of-type:before:hidden"
@@ -111,6 +113,8 @@ const schema: WithContext<Thing> = {
       </div>
     </div>
   </section>
+
+  <RelatedLinks path={`/support/articles/${post.id}`} />
 
   <script>
     // Initializes the Table of Contents (TOC) by highlighting the active section

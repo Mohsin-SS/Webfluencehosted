@@ -5,6 +5,7 @@ import PageHero from '@sections/PageHero.astro';
 import FeatureColumns from '@sections/FeatureColumns.astro';
 import ClientLogos from '@sections/ClientLogos.astro';
 import CTA from '@sections/CTA.astro';
+import RelatedLinks from '@sections/RelatedLinks.astro';
 import Comparison from '@sections/Comparison.astro';
 import FAQ from '@sections/FAQ.astro';
 import { faqs } from '@/data/faqs';
@@ -38,7 +39,7 @@ const schema = [
 ];
 const hero = {
   eyebrow: 'Search engine optimisation',
-  title: 'Search Engine Optimization',
+  title: 'SEO Services in Lahore',
   lead: 'Webfluence runs SEO for businesses in Lahore, across Pakistan and abroad: technical fixes, on-page work and content that bring in leads and sales, not just rankings.',
   cta: { text: 'Start your campaign', href: '/contact' },
   icon: 'documentMagnifyingGlass',
@@ -92,6 +93,8 @@ const audit = {
   <FeatureColumns {...features} />
 
   <Comparison rows={comparison} />
+
+  <RelatedLinks path="/seo" />
 
   <FAQ items={pageFaqs} />
 

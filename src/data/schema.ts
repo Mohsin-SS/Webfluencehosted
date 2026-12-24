@@ -129,3 +129,32 @@ export function caseStudySchema(opts: {
     },
   } as Schema;
 }
+
+// Listing page for each section that has one search engines may index.
+const SECTIONS: [prefix: string, name: string, path: string][] = [
+  ['/support/articles/', 'Articles', '/support/articles'],
+  ['/support/reference/', 'Reference', '/support/reference'],
+  ['/work/', 'Case studies', '/support/whitepapers'],
+];
+
+/** Home > (section) > page. Null for the homepage, which needs no trail. */
+export function breadcrumbSchema(canonical: string, title: string): Schema | null {
+  const path = canonical.replace(SITE_URL, '');
+  if (path === '/' || path === '') return null;
+  const section = SECTIONS.find(([prefix]) => path.startsWith(prefix));
+  const trail = [
+    { name: 'Home', item: `${SITE_URL}/` },
+    ...(section ? [{ name: section[1], item: `${SITE_URL}${section[2]}` }] : []),
+    { name: title.replace(/ \| Webfluence$/, ''), item: canonical },
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: trail.map((crumb, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      ...crumb,
+    })),
+  } as Schema;
+}

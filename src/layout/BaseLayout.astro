@@ -14,6 +14,7 @@ import {
   SITE_URL,
   google,
 } from '@/data/business';
+import { breadcrumbSchema } from '@/data/schema';
 
 interface Props {
   seo?: SEOProps; // Optional SEO properties to customize meta tags
@@ -56,6 +57,7 @@ const withCanonicalUrls = (item: WithContext<Thing>): WithContext<Thing> =>
 const pageSchemas = (schema ? [schema].flat() : [defaultSchema]).map(
   withCanonicalUrls
 );
+const breadcrumbs = seo?.noindex ? null : breadcrumbSchema(canonical, title);
 ---
 
 <html lang="en" class="scroll-pt-24">
@@ -161,7 +163,7 @@ const pageSchemas = (schema ? [schema].flat() : [defaultSchema]).map(
     {/* Site-wide business entity (must match Google Business Profile) */}
     {/* Rendered raw (not via <Schema>), which HTML-escapes "&" to "&amp;" inside the JSON. */}
     {
-      [organizationSchema, websiteSchema, ...pageSchemas].map(item => (
+      [organizationSchema, websiteSchema, ...pageSchemas, ...(breadcrumbs ? [breadcrumbs] : [])].map(item => (
         <script
           type="application/ld+json"
           set:html={JSON.stringify(item).replace(/</g, '\\u003c')}
