@@ -48,7 +48,7 @@ export const business = {
  */
 export const google = {
   analyticsId: 'G-3JN1CS0DJP',
-  searchConsoleVerification: '',
+  searchConsoleVerification: '0AwYlYeLM3my63UmsmnWdkYxr0zkSjtAHWyHevMNzSY',
 };
 
 /**
