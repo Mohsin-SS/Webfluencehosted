@@ -1,0 +1,187 @@
+---
+export const prerender = true;
+import BaseLayout from '@layout/BaseLayout.astro';
+import { webPageSchema } from '@/data/schema';
+import { business, addressLine, phoneE164, google, meta } from '@/data/business';
+
+// Describes what the site really does (GoogleAnalytics.astro, MetaPixel.astro,
+// ContactForm.astro, the theme switch and Google Fonts in BaseLayout). If a
+// tracker, form service or chat widget is added, update the text and the date.
+// The Google Analytics and Meta Pixel parts follow the IDs in business.ts.
+const updated = new Date('2026-12-25');
+const updatedText = updated.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const seo = {
+  title: 'Privacy Policy | Webfluence',
+  description:
+    'How Webfluence collects, uses and protects your information when you visit our website, contact us or respond to one of our ads, and how to reach us.',
+};
+
+const schema = webPageSchema({
+  url: Astro.url.href,
+  name: 'Privacy Policy',
+  description: seo.description,
+});
+---
+
+<BaseLayout seo={seo} schema={schema}>
+  <div class="wrap pt-14 pb-24 sm:pt-20 lg:pt-24">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow">Legal</p>
+      <h1 class="mt-6 text-[2.6rem] leading-[1.04] text-balance sm:text-6xl">Privacy policy</h1>
+      <p class="mt-5 text-slate-500">
+        Last updated: <time datetime={updated.toISOString().slice(0, 10)}>{updatedText}</time>
+      </p>
+
+      <div class="prose dark:prose-invert prose-a:text-accent mt-12 max-w-none">
+        <p>
+          This policy explains what information {business.name} ("we", "us") collects when you visit{" "}
+          <a href="/">www.webfluence.tech</a>, contact us or respond to one of our ads, and what we do with it.
+          We are a performance marketing and software company based at {addressLine}.
+        </p>
+
+        <h2>Information you give us</h2>
+        <p>We receive the details you choose to send us when you:</p>
+        <ul>
+          <li>
+            <strong>Use our contact form.</strong> It asks for your name, email, phone or WhatsApp number (optional),
+            the service you need and a message. The form opens your own email app with these filled in. Nothing
+            reaches us until you press send there, and this website does not store what you typed.
+          </li>
+          <li><strong>Email, call or message us on WhatsApp.</strong> We receive your contact details and what you tell us.</li>
+          <li>
+            <strong>Fill in a form on one of our ads</strong>, for example on Facebook, Instagram or Google. We receive
+            the answers you submit in that form.
+          </li>
+        </ul>
+
+        <h2>Information collected automatically</h2>
+        <ul>
+          {
+            google.analyticsId && (
+              <li>
+                <strong>Google Analytics.</strong> It tells us which pages people visit, roughly where they are
+                (such as city or country), what device and browser they use, how they found us, and whether they
+                clicked a phone, email or WhatsApp link or used the contact form. We do not send it your name,
+                email, phone number or message.
+              </li>
+            )
+          }
+          {
+            meta.pixelId && (
+              <li>
+                <strong>Meta Pixel.</strong> It tells Meta which pages you visit and whether you contacted us, so
+                we can measure and improve our Facebook and Instagram ads.
+              </li>
+            )
+          }
+          <li>
+            <strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub may log visitors' IP addresses for
+            security.
+          </li>
+          <li>
+            <strong>Fonts.</strong> Your browser loads our fonts from Google Fonts, so Google receives your IP address
+            and browser details.
+          </li>
+        </ul>
+
+        <h2>Cookies and browser storage</h2>
+        <ul>
+          {
+            google.analyticsId && (
+              <li>
+                <strong>Google Analytics cookies</strong> (names starting with "_ga") tell one visitor from
+                another. They last up to two years.
+              </li>
+            )
+          }
+          {
+            meta.pixelId && (
+              <li>
+                <strong>Meta cookies</strong> (such as "_fbp") help measure our ads.
+              </li>
+            )
+          }
+          <li>
+            <strong>Theme choice.</strong> If you switch between light and dark mode, your browser remembers it. This is
+            not sent to us.
+          </li>
+        </ul>
+        <p>
+          You can block or delete cookies in your browser settings, and the site will still work.
+          {
+            google.analyticsId && (
+              <Fragment>
+                {' '}You can also opt out of Google Analytics with
+                {' '}<a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's browser add-on</a>.
+              </Fragment>
+            )
+          }
+        </p>
+
+        <h2>How we use your information</h2>
+        <ul>
+          <li>To reply to you and prepare quotes, audits or proposals you ask for.</li>
+          <li>To deliver and support the services you hire us for.</li>
+          <li>To understand how the website and our ads perform, and improve them.</li>
+          <li>To keep records the law requires, and to protect against misuse.</li>
+        </ul>
+
+        <h2>Who we share it with</h2>
+        <p>We do not sell your personal information. We share it only with:</p>
+        <ul>
+          <li>
+            Companies whose tools we use to run the website and talk to you, such as Google, GitHub and Meta (which owns
+            WhatsApp, Facebook and Instagram). They handle data under their own privacy policies.
+          </li>
+          <li>Authorities, when the law requires it.</li>
+        </ul>
+        <p>These companies may process data outside your country, including in the United States.</p>
+
+        <h2>How long we keep it</h2>
+        <p>
+          We keep enquiries and client records for as long as we need them to reply to you, do the work or meet legal
+          duties. You can ask us to delete your details sooner.
+        </p>
+
+        <h2>Security</h2>
+        <p>
+          The website uses an encrypted (HTTPS) connection. We take reasonable care to protect the information you send
+          us, but no method of sending or storing data is completely secure.
+        </p>
+
+        <h2>Your choices and rights</h2>
+        <p>
+          You can ask us what information we hold about you, and ask us to correct it, delete it or stop contacting you.
+          Depending on where you live, the law may give you further rights. Email us at the address below. We may need to
+          confirm who you are first.
+        </p>
+
+        <h2>Children</h2>
+        <p>
+          Our services are for businesses. We do not knowingly collect information from children. If you think a child has
+          sent us their details, tell us and we will delete them.
+        </p>
+
+        <h2>Links to other websites</h2>
+        <p>Our site links to other websites, including our clients'. Their own privacy policies apply there.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>If we change this policy, we will post the new version here and update the date at the top.</p>
+
+        <h2>Contact us</h2>
+        <p>For any privacy question or request:</p>
+        <ul>
+          <li>Email: <a href={`mailto:${business.email}`}>{business.email}</a></li>
+          <li>Phone: <a href={`tel:${phoneE164}`}>{business.phone}</a></li>
+          <li>Address: {business.name}, {addressLine}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
