@@ -1,0 +1,1 @@
+import{t as e}from"./prefetch.Di_xNno9.js";e();
