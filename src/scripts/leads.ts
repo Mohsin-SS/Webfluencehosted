@@ -4,8 +4,8 @@
 // 1. With an endpoint: save the lead first, and only when the server answers
 //    {"ok": true} count it (GA generate_lead, Meta Lead) and open the
 //    thank-you page. Anything else shows an error and keeps what was typed.
-// 2. Without one: open WhatsApp with the details typed in. Nothing is counted
-//    as a lead and no thank-you page opens, because nothing has reached us yet.
+// 2. Without one: open WhatsApp or an email, whichever button was pressed, with
+//    the details typed in. Nothing is counted as a lead and no thank-you page opens, because nothing has reached us yet.
 import { navigate } from 'astro:transitions/client';
 
 export const LEAD_KEY = 'wf-lead';
@@ -89,7 +89,18 @@ function asText(form: HTMLFormElement) {
 const whatsappUrl = (form: HTMLFormElement) =>
   `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(asText(form))}`;
 
-function showNote(form: HTMLFormElement, kind: 'error' | 'opened') {
+// Line breaks in a mailto: link have to be CRLF.
+const mailBody = (form: HTMLFormElement) => encodeURIComponent(asText(form).replace(/\n/g, '\r\n'));
+const MAIL_SUBJECT = encodeURIComponent('Website enquiry');
+
+const mailUrl = (form: HTMLFormElement) =>
+  `mailto:${form.dataset.email}?subject=${MAIL_SUBJECT}&body=${mailBody(form)}`;
+
+/** For people who read email in the browser, where mailto: often does nothing. */
+const gmailUrl = (form: HTMLFormElement) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${form.dataset.email}&su=${MAIL_SUBJECT}&body=${mailBody(form)}`;
+
+function showNote(form: HTMLFormElement, kind: 'error' | 'opened' | 'mailed') {
   form.querySelectorAll<HTMLElement>('[data-note]').forEach(note => {
     note.hidden = note.dataset.note !== kind;
   });
@@ -98,7 +109,9 @@ function showNote(form: HTMLFormElement, kind: 'error' | 'opened') {
   const wa = note.querySelector<HTMLAnchorElement>('[data-wa]');
   if (wa) wa.href = whatsappUrl(form);
   const mail = note.querySelector<HTMLAnchorElement>('[data-mail]');
-  if (mail) mail.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(asText(form))}`;
+  if (mail) mail.href = mailUrl(form);
+  const gmail = note.querySelector<HTMLAnchorElement>('[data-gmail]');
+  if (gmail) gmail.href = gmailUrl(form);
   note.focus();
 }
 
@@ -111,8 +124,26 @@ function checkPhone(form: HTMLFormElement) {
   field.setCustomValidity(bad ? 'Please enter your full number, for example 0300 1234567.' : '');
 }
 
-async function submit(form: HTMLFormElement) {
+async function copyMessage(form: HTMLFormElement, button: HTMLButtonElement) {
+  const idle = (button.dataset.idle ??= button.textContent ?? '');
+  try {
+    await navigator.clipboard.writeText(asText(form));
+    button.textContent = 'copied';
+  } catch {
+    button.textContent = 'copying is blocked here';
+  }
+  setTimeout(() => (button.textContent = idle), 4000);
+}
+
+async function submit(form: HTMLFormElement, channel?: string) {
   const endpoint = form.dataset.endpoint;
+
+  if (!endpoint && channel === 'email') {
+    document.dispatchEvent(new CustomEvent('wf:email', { detail: { from: 'form' } }));
+    showNote(form, 'mailed');
+    location.href = mailUrl(form);
+    return;
+  }
 
   if (!endpoint) {
     const url = whatsappUrl(form);
@@ -188,7 +219,9 @@ document.addEventListener('astro:page-load', () => {
     form.addEventListener('input', () => checkPhone(form));
     form.addEventListener('submit', event => {
       event.preventDefault();
-      submit(form);
+      submit(form, (event.submitter as HTMLElement | null)?.dataset.channel);
     });
+    const copy = form.querySelector<HTMLButtonElement>('[data-copy]');
+    copy?.addEventListener('click', () => copyMessage(form, copy));
   });
 });

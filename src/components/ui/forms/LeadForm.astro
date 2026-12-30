@@ -12,10 +12,16 @@ interface Props {
   button: string;
   /** Button text while there is no server and the form opens WhatsApp. */
   buttonWhatsapp?: string;
+  /** Also offer "Send by email" while there is no server. Many clients abroad
+   *  don't use WhatsApp. (With a server the form needs neither app.) */
+  byEmail?: boolean;
 }
 
-const { source, intro, button, buttonWhatsapp = 'Send on WhatsApp' } = Astro.props;
+const { source, intro, button, buttonWhatsapp = 'Send on WhatsApp', byEmail = false } = Astro.props;
 const saves = leads.endpoint !== '';
+const askChannel = byEmail && !saves;
+const pill =
+  'aria-disabled:opacity-60 inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[0.95rem] font-bold tracking-[0.02em] uppercase transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5';
 const link = 'text-accent font-semibold underline underline-offset-4';
 ---
 
@@ -40,16 +46,33 @@ const link = 'text-accent font-semibold underline underline-offset-4';
   </div>
 
   <div class="mt-2 flex flex-col items-center gap-3">
-    <button
-      type="submit"
-      class="bg-btn text-btn-fg hover:bg-brand hover:text-void aria-disabled:opacity-60 inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[0.95rem] font-bold tracking-[0.02em] uppercase transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5"
-    >
-      <span data-button-label>{saves ? button : buttonWhatsapp}</span>
-    </button>
+    <div class="flex w-full flex-wrap justify-center gap-3">
+      {
+        askChannel && (
+          <button type="submit" data-channel="email" class:list={[pill, 'bg-btn text-btn-fg hover:bg-brand hover:text-void grow sm:grow-0']}>
+            Send by email
+          </button>
+        )
+      }
+      <button
+        type="submit"
+        data-channel="whatsapp"
+        class:list={[pill, askChannel ? 'grow bg-[#25d366] text-[#08080a] hover:bg-[#1fbd5a] sm:grow-0' : 'bg-btn text-btn-fg hover:bg-brand hover:text-void']}
+      >
+        <span data-button-label>{saves ? button : buttonWhatsapp}</span>
+      </button>
+    </div>
     <slot name="under-button" />
     <p class="text-muted text-center text-sm">
       {
-        !saves && (
+        askChannel && (
+          <Fragment>
+            Your email app or WhatsApp opens with your details typed in. We get them when you press send there.{' '}
+          </Fragment>
+        )
+      }
+      {
+        !saves && !byEmail && (
           <Fragment>
             Opens WhatsApp with your details typed in. We get them when you press send there.
             Prefer email? Write to{' '}
@@ -68,6 +91,18 @@ const link = 'text-accent font-semibold underline underline-offset-4';
       <a data-mail href="#" class={link}>send it by email</a>.
     </p>
   </div>
+  {
+    askChannel && (
+      <div data-note="mailed" hidden tabindex="-1" role="status" class="border-brand bg-card-2 text-ink-deep rounded-lg border-l-4 p-4">
+        <p><strong>One step left: press send in your email.</strong> We only get your details once you do.</p>
+        <p class="mt-2">
+          No email opened? <a data-gmail href="#" target="_blank" rel="noopener" class={link}>Open it in Gmail</a>, or{' '}
+          <button type="button" data-copy class={link}>copy your message</button> and send it to{' '}
+          <span class="font-semibold select-all">{business.email}</span>.
+        </p>
+      </div>
+    )
+  }
   <div data-note="error" hidden tabindex="-1" role="alert" class="border-accent bg-card-2 text-ink-deep rounded-lg border-l-4 p-4">
     <p><strong>We couldn't confirm that this was sent.</strong> Everything you typed is still here, so please try again.</p>
     <p class="mt-2">

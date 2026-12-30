@@ -81,6 +81,7 @@ const id = meta.pixelId.trim();
 
       // Sent by src/scripts/leads.ts.
       document.addEventListener('wf:whatsapp', () => contact('whatsapp'));
+      document.addEventListener('wf:email', () => contact('email'));
       document.addEventListener('wf:lead', event => {
         fbq('track', 'Lead', {}, { eventID: event.detail.id });
       });

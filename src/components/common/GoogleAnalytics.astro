@@ -70,10 +70,16 @@ const id = google.analyticsId.trim();
           });
         });
 
-        // Sent by src/scripts/leads.ts: a form opened WhatsApp, or a lead was
+        // Sent by src/scripts/leads.ts: a form opened WhatsApp or an email, or a lead was
         // saved (once per lead).
         document.addEventListener('wf:whatsapp', () => {
           gtag('event', 'whatsapp_click', {
+            link_url: 'form',
+            page_path: location.pathname,
+          });
+        });
+        document.addEventListener('wf:email', () => {
+          gtag('event', 'email_click', {
             link_url: 'form',
             page_path: location.pathname,
           });
