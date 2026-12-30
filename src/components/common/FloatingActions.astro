@@ -9,7 +9,7 @@ import { teardown, teardownWhatsapp } from '@/data/offer';
 const path = Astro.url.pathname.replace(/\.html$/, '');
 const onOffer = path === teardown.path || path === '/thank-you';
 const bar = teardown.live && !onOffer;
-const href = onOffer ? teardownWhatsapp : whatsappLink();
+const href = teardown.live && onOffer ? teardownWhatsapp : whatsappLink();
 ---
 
 <div class:list={['wf-float', { 'wf-bar': bar }]}>
