@@ -10,7 +10,7 @@ import { teardown } from '@/data/offer';
 // tracker, form service or chat widget is added, update the text and the date.
 // The Google Analytics, Meta Pixel and form parts follow business.ts, so set
 // the date below when you fill in or change one of those values.
-const updated = new Date('2026-12-30');
+const updated = new Date('2026-12-31');
 const updatedText = updated.toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'long',
@@ -105,7 +105,7 @@ const clauses = [
                 {teardown.live && 'Our free teardown form asks for your store link, name and WhatsApp number. '}
                 {
                   leads.endpoint
-                    ? 'When you send a form, we save your answers on our own server, with the page you sent it from and the ad or link that brought you here, and our team is told by email and WhatsApp.'
+                    ? 'When you send a form, we save your answers on our own server, with the page you sent it from and the ad or link that brought you here.'
                     : 'The form opens your email app or WhatsApp, whichever you choose, with these typed in. Nothing reaches us until you press send there, and this website does not store what you typed.'
                 }
               </li>

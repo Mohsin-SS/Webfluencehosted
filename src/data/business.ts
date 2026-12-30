@@ -49,12 +49,15 @@ export const socials = [
  * Website enquiries. `endpoint` is the web address that saves a lead (the n8n
  * webhook). It must answer {"ok": true} only after the lead is saved.
  *
- * Empty = no server yet: the forms then open WhatsApp with the visitor's
- * details typed in, say so, and never show the thank-you page or count a lead.
+ * Now: the n8n workflow "Website leads (webfluence.tech)", which saves each lead
+ * in the Data Table Website_Leads. No alerts yet (2026-12-31).
+ *
+ * Empty = no server: the forms then open an email or WhatsApp with the
+ * visitor's details typed in, say so, and never show the thank-you page or count a lead.
  * The address is public by design; never put a key or password here.
  */
 export const leads = {
-  endpoint: '',
+  endpoint: 'https://n8n.webfluence.tech/webhook/webfluence-website-lead',
 };
 
 /**
