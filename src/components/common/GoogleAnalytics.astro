@@ -10,9 +10,13 @@
 // GA4 stream settings, or Google counts those swaps a second time.
 // Verified 2026-11-13: one page_view per page, on first load and after swaps.
 //
-// Leads are sent as GA4's recommended `generate_lead` event, with `method`
-// = phone | email | whatsapp | form. Mark them as key events in
-// GA4 (Admin > Events) to use them as conversions in Google Ads.
+// Events (mark generate_lead and whatsapp_click as key events in GA4, Admin >
+// Events, to use them as conversions in Google Ads):
+// - generate_lead: only after the server confirmed that a form was saved.
+//   Until 2026-12-30 it was also sent for every phone, email and WhatsApp click
+//   and for forms that only opened the email app, so older counts are too high.
+// - whatsapp_click, phone_click, email_click: taps on those links. A tap is
+//   not a message, so these are not leads.
 import { google } from '@/data/business';
 
 const id = google.analyticsId.trim();
@@ -60,20 +64,25 @@ const id = google.analyticsId.trim();
                 ? 'whatsapp'
                 : null;
           if (!method) return;
-          gtag('event', 'generate_lead', {
-            method,
+          gtag('event', `${method}_click`, {
             link_url: href.split('?')[0],
             page_path: location.pathname,
           });
         });
 
-        // Forms marked with data-lead-form (only add it to a form that
-        // actually delivers the enquiry, or GA will count false leads).
-        document.addEventListener('submit', event => {
-          const form = event.target;
-          if (!form.matches || !form.matches('form[data-lead-form]')) return;
+        // Sent by src/scripts/leads.ts: a form opened WhatsApp, or a lead was
+        // saved (once per lead).
+        document.addEventListener('wf:whatsapp', () => {
+          gtag('event', 'whatsapp_click', {
+            link_url: 'form',
+            page_path: location.pathname,
+          });
+        });
+        document.addEventListener('wf:lead', event => {
           gtag('event', 'generate_lead', {
             method: 'form',
+            lead_source: event.detail.source,
+            lead_id: event.detail.id,
             page_path: location.pathname,
           });
         });

@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import BaseLayout from '@layout/BaseLayout.astro';
+import { whatsappLink } from '@/data/business';
 import { caseStudySchema } from '@/data/schema';
 
 const pageTitle = "Adoro (ECS) Case Study — Performance Marketing | Webfluence";
@@ -9,7 +10,7 @@ const pageDescription =
 
 const liveUrl = "https://adoro.com.pk";
 const contactUrl = "/contact";
-const whatsappUrl = "https://wa.me/923217555516?text=Performance%20Marketing";
+const whatsappUrl = whatsappLink('Performance Marketing');
 const img = "/case-studies/adoro";
 
 const results = [

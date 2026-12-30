@@ -32,10 +32,30 @@ export const business = {
     'Web Development',
     'SEO Services',
   ],
-  // Add LinkedIn, Facebook, Instagram, Clutch etc. profile URLs here once
-  // they exist; they are output as `sameAs` in the schema.
-  sameAs: [] as string[],
 } as const;
+
+/**
+ * Social profiles. Shown in the footer and output as `sameAs` in the schema.
+ * An empty href is simply not shown.
+ */
+export const socials = [
+  { name: 'Instagram', href: 'https://www.instagram.com/webfluence.co/' },
+  { name: 'Facebook', href: 'https://www.facebook.com/437835626069372' },
+  // Paste the LinkedIn company page URL here.
+  { name: 'LinkedIn', href: '' },
+].filter(s => s.href);
+
+/**
+ * Website enquiries. `endpoint` is the web address that saves a lead (the n8n
+ * webhook). It must answer {"ok": true} only after the lead is saved.
+ *
+ * Empty = no server yet: the forms then open WhatsApp with the visitor's
+ * details typed in, say so, and never show the thank-you page or count a lead.
+ * The address is public by design; never put a key or password here.
+ */
+export const leads = {
+  endpoint: '',
+};
 
 /**
  * Google tools. Paste the IDs here; anything left empty is simply not output.
@@ -63,8 +83,19 @@ export const meta = {
 /** One-line address, as shown in the footer. */
 export const addressLine = `${business.address.streetAddress}, ${business.address.addressLocality}, Pakistan`;
 
-/** E.164 phone number for tel: links and schema, e.g. +923217555516. */
+/** E.164 phone number for tel: links and schema, e.g. +92xxxxxxxxxx. */
 export const phoneE164 = business.phone.replace(/[^+\d]/g, '');
+
+/** Message already typed when a visitor taps a WhatsApp button. */
+export const whatsappMessage =
+  "Hi Webfluence, I'd like to talk about growing my business.";
+
+/**
+ * WhatsApp chat link with a message typed in. Uses business.phone, so the
+ * header, footer, contact page and every WhatsApp button share one number.
+ */
+export const whatsappLink = (message: string = whatsappMessage) =>
+  `https://wa.me/${phoneE164.slice(1)}?text=${encodeURIComponent(message)}`;
 
 /**
  * Canonical URL for a page path. The static build writes `erp.html`,
@@ -111,7 +142,7 @@ export const organizationSchema = {
     areaServed: 'PK',
     availableLanguage: ['English', 'Urdu'],
   },
-  ...(business.sameAs.length ? { sameAs: business.sameAs } : {}),
+  ...(socials.length ? { sameAs: socials.map(s => s.href) } : {}),
 };
 
 export const websiteSchema = {

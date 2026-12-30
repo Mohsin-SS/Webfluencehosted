@@ -134,7 +134,7 @@ export function caseStudySchema(opts: {
 const SECTIONS: [prefix: string, name: string, path: string][] = [
   ['/support/articles/', 'Articles', '/support/articles'],
   ['/support/reference/', 'Reference', '/support/reference'],
-  ['/work/', 'Case studies', '/support/whitepapers'],
+  ['/work/', 'Case studies', '/work'],
 ];
 
 /** Home > (section) > page. Null for the homepage, which needs no trail. */

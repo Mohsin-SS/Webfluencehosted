@@ -7,7 +7,7 @@ import {
   companyLinks,
 } from '@/data/site';
 // Contact details are shared with the schema; see src/data/business.ts
-import { business, addressLine, phoneE164 } from '@/data/business';
+import { business, addressLine, phoneE164, socials, whatsappLink } from '@/data/business';
 
 const year = new Date().getFullYear();
 
@@ -17,7 +17,10 @@ const columns = [
   { heading: 'Products', links: products },
   {
     heading: 'Case studies',
-    links: caseStudies.map(c => ({ title: c.client, href: c.href })),
+    links: [
+      ...caseStudies.map(c => ({ title: c.client, href: c.href })),
+      { title: 'All case studies', href: '/work' },
+    ],
   },
 ];
 
@@ -98,19 +101,32 @@ const linkClass =
           <a href={`tel:${phoneE164}`} class={linkClass}>{business.phone}</a>
         </p>
         <p>
+          <a href={whatsappLink()} class={linkClass} target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </p>
+        <p>
           <span class="text-white/90">Email:</span>{' '}
           <a href={`mailto:${business.email}`} class={linkClass}
             >{business.email}</a
           >
         </p>
       </address>
+      <h3 class="mt-6 text-xs font-bold tracking-[0.1em] text-white uppercase">Follow us</h3>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+        {
+          socials.map(s => (
+            <li>
+              <a href={s.href} class={linkClass} target="_blank" rel="noopener">{s.name}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 
   </div>
   <div class="wrap border-t border-white/20">
     <div
-      class="shell flex flex-col items-center gap-3 py-8 text-center text-sm text-white/90"
+      class="shell flex flex-col items-center gap-3 pt-8 pb-24 lg:pb-8 text-center text-sm text-white/90"
     >
       <p>© {year} {business.name}. All rights reserved.</p>
       <p>

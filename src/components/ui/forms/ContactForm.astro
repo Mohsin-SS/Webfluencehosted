@@ -1,12 +1,8 @@
 ---
-import { business } from '@/data/business';
 import { softwareServices, marketingServices, products } from '@/data/site';
+import LeadForm from './LeadForm.astro';
 
-// Contact form from the Nexera design. The site is static (no server), so
-// "Send message" opens the visitor's email app with the enquiry filled in,
-// addressed to the business email. data-lead-form makes Google Analytics and
-// the Meta Pixel count it as a lead. To deliver enquiries without the email
-// app, point the form at a form service (e.g. Formspree) instead.
+// Contact form from the Nexera design. LeadForm does the sending.
 const options = [
   'Free SEO audit',
   'Free marketing audit',
@@ -21,25 +17,25 @@ const field =
 const label = 'mb-2 block text-left text-sm font-bold text-slate-700';
 ---
 
-<form class="contact-form flex flex-col gap-6" data-lead-form data-mailto={business.email}>
+<LeadForm source="contact" intro="Hi Webfluence, I'm writing from your website." button="Send message">
   <div class="grid gap-6 sm:grid-cols-2">
     <div>
       <label for="cf-name" class={label}>Name</label>
-      <input id="cf-name" name="name" type="text" required placeholder="Your name" autocomplete="name" class={field} />
+      <input id="cf-name" name="name" type="text" required maxlength="120" placeholder="Your name" autocomplete="name" class={field} data-label="Name" />
     </div>
     <div>
       <label for="cf-email" class={label}>Email</label>
-      <input id="cf-email" name="email" type="email" required placeholder="your.email@example.com" autocomplete="email" class={field} />
+      <input id="cf-email" name="email" type="email" required maxlength="200" placeholder="your.email@example.com" autocomplete="email" class={field} data-label="Email" />
     </div>
   </div>
   <div class="grid gap-6 sm:grid-cols-2">
     <div>
       <label for="cf-phone" class={label}>Phone or WhatsApp <span class="text-muted font-normal">(optional)</span></label>
-      <input id="cf-phone" name="phone" type="tel" placeholder="+92 3xx xxxxxxx" autocomplete="tel" class={field} />
+      <input id="cf-phone" name="phone" type="tel" maxlength="30" placeholder="+92 3xx xxxxxxx" autocomplete="tel" class={field} data-label="Phone" />
     </div>
     <div>
       <label for="cf-service" class={label}>What do you need?</label>
-      <select id="cf-service" name="service" required class={field}>
+      <select id="cf-service" name="service" required class={field} data-label="I need">
         <option value="" disabled selected>Choose a service</option>
         {options.map(o => <option value={o}>{o}</option>)}
       </select>
@@ -47,47 +43,6 @@ const label = 'mb-2 block text-left text-sm font-bold text-slate-700';
   </div>
   <div>
     <label for="cf-message" class={label}>Message</label>
-    <textarea id="cf-message" name="message" rows="6" required placeholder="Tell us about your project or inquiry..." class={field}></textarea>
+    <textarea id="cf-message" name="message" rows="6" required maxlength="4000" placeholder="Tell us about your project or inquiry..." class={field} data-label="Message"></textarea>
   </div>
-  <div class="mt-2 flex flex-col items-center gap-3">
-    <button type="submit" class="pill-btn bg-btn text-btn-fg hover:bg-brand hover:text-white">
-      Send message
-    </button>
-    <p class="text-muted text-center text-xs">
-      Opens your email app with your message to {business.email}.
-      See our <a href="/privacy-policy" class="underline underline-offset-2 hover:text-accent">privacy policy</a>.
-    </p>
-  </div>
-</form>
-
-<script>
-  function initContactForms() {
-    document.querySelectorAll<HTMLFormElement>('form[data-mailto]').forEach(form => {
-      if (form.dataset.ready) return;
-      form.dataset.ready = '1';
-      // Pre-select the service from ?service= (used by the free-audit buttons).
-      const wanted = new URLSearchParams(location.search).get('service');
-      const select = form.querySelector<HTMLSelectElement>('select[name="service"]');
-      if (wanted && select && [...select.options].some(o => o.value === wanted)) select.value = wanted;
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        const data = new FormData(form);
-        const get = (k: string) => String(data.get(k) ?? '').trim();
-        const subject = `Website enquiry: ${get('service') || 'General'} – ${get('name')}`;
-        const body = [
-          `Name: ${get('name')}`,
-          `Email: ${get('email')}`,
-          get('phone') ? `Phone/WhatsApp: ${get('phone')}` : '',
-          `Service: ${get('service')}`,
-          '',
-          get('message'),
-        ]
-          .filter((line, i) => line !== '' || i === 4)
-          .join('\n');
-        window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      });
-    });
-  }
-
-  document.addEventListener('astro:page-load', initContactForms);
-</script>
+</LeadForm>

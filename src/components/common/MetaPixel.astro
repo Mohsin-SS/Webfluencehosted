@@ -9,8 +9,10 @@
 // Verified 2026-11-13 with a test ID: one PageView per page, first load and
 // after page swaps; Contact on phone/email/WhatsApp clicks.
 //
-// Leads: clicks on phone, email and WhatsApp links send Meta's standard
-// `Contact` event (with method); forms marked data-lead-form send `Lead`.
+// Leads: taps on phone, email and WhatsApp links send Meta's standard
+// `Contact` event (with method). `Lead` is sent only after the server confirmed
+// the save, with the lead's ID as eventID. The server sends the same ID as
+// event_id through the Conversions API, so Meta counts the lead once.
 // Use these as the optimisation event for lead campaigns in Ads Manager.
 import { meta } from '@/data/business';
 
@@ -55,6 +57,14 @@ const id = meta.pixelId.trim();
         fbq('track', 'PageView');
       });
 
+      const contact = method =>
+        fbq(
+          'track',
+          'Contact',
+          { content_name: method },
+          { eventID: `contact-${Date.now()}-${Math.random().toString(36).slice(2, 10)}` }
+        );
+
       document.addEventListener('click', event => {
         const link = event.target.closest && event.target.closest('a[href]');
         if (!link) return;
@@ -66,15 +76,13 @@ const id = meta.pixelId.trim();
             : /(^https?:\/\/)?(wa\.me|api\.whatsapp\.com)\//.test(href)
               ? 'whatsapp'
               : null;
-        if (method) fbq('track', 'Contact', { content_name: method });
+        if (method) contact(method);
       });
 
-      // Only add data-lead-form to a form that really delivers the enquiry.
-      document.addEventListener('submit', event => {
-        const form = event.target;
-        if (form.matches && form.matches('form[data-lead-form]')) {
-          fbq('track', 'Lead');
-        }
+      // Sent by src/scripts/leads.ts.
+      document.addEventListener('wf:whatsapp', () => contact('whatsapp'));
+      document.addEventListener('wf:lead', event => {
+        fbq('track', 'Lead', {}, { eventID: event.detail.id });
       });
     </script>
   )

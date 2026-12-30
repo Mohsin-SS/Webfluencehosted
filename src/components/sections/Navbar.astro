@@ -8,10 +8,11 @@ import {
   supportLinks,
   companyLinks,
 } from '@/data/site';
+import { primaryCta } from '@/data/offer';
 
 const currentPath = Astro.url.pathname.replace(/\.html$/, '');
 
-const primaryCTA = { text: "Let's talk", href: '/contact' };
+const primaryCTA = primaryCta({ text: "Let's talk", href: '/contact' });
 
 const isActive = (prefixes: string[]) =>
   prefixes.some(p => currentPath === p || currentPath.startsWith(p + '/'));

@@ -8,10 +8,11 @@ export const prerender = true;
  * and the off-white body come from the site.
  */
 import BaseLayout from '@layout/BaseLayout.astro';
+import { whatsappLink } from '@/data/business';
 import { caseStudySchema } from '@/data/schema';
 import { caseStudy as cs, formatDelta } from '../../data/latch-case-study';
 
-const wa = "https://wa.me/923217555516?text=Ecommerce%20Growth";
+const wa = whatsappLink('Ecommerce Growth');
 const contact = "/contact";
 
 const placeholder = cs.defaultMode === "placeholder";

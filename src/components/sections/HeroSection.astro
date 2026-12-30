@@ -1,5 +1,8 @@
 ---
 import Button from '@ui/Button.astro';
+import { primaryCta, teardown } from '@/data/offer';
+
+const cta = primaryCta({ text: 'Book a consultation', href: '/contact' });
 
 // Hero from the Webfluence Brand Moodboard: single Ember glow source,
 // 45px hairline grid, Archivo Expanded headlines ending with the Ember Full Stop.
@@ -30,9 +33,10 @@ import Button from '@ui/Button.astro';
     </p>
 
     <div class="hero-in mt-10 flex flex-wrap items-center justify-center gap-4" style="--d: 0.55s">
-      <Button href="/contact">Book a consultation</Button>
+      <Button href={cta.href}>{cta.text}</Button>
       <Button href="/#work" variant="secondary">See our work</Button>
     </div>
+    {teardown.live && <p class="hero-in text-muted mt-5" style="--d: 0.65s">{teardown.promise}</p>}
   </div>
 </section>
 

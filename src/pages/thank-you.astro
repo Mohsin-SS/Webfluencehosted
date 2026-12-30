@@ -1,0 +1,119 @@
+---
+export const prerender = true;
+import BaseLayout from '@layout/BaseLayout.astro';
+import { leads, whatsappLink } from '@/data/business';
+import { teardown } from '@/data/offer';
+
+// Opens after a form was saved (src/scripts/leads.ts). Someone who opens the
+// address without having sent a form sees "Nothing sent yet" instead, so the
+// page never claims a lead we don't have.
+const seo = {
+  title: 'Thank you | Webfluence',
+  description: 'We have your details.',
+  noindex: true,
+};
+
+const field =
+  'w-full rounded-lg border border-slate-400 bg-card-2 px-4 py-3 text-ink-deep outline-none focus:border-accent focus:ring-[3px] focus:ring-accent/40';
+const label = 'mb-2 block text-sm font-bold text-slate-700';
+const pill =
+  'inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[0.95rem] font-bold transition-colors duration-300';
+
+const spend = ['Not running ads yet', 'Under Rs 50,000', 'Rs 50,000 to 200,000', 'Rs 200,000 to 500,000', 'Over Rs 500,000'];
+const goals = ['More sales from my store', 'More enquiries', 'Fix tracking or my ad account', 'A new store or website', 'Something else'];
+---
+
+<BaseLayout seo={seo}>
+  <section class="wrap max-w-3xl pt-14 pb-24 sm:pt-20" data-thank-you data-endpoint={leads.endpoint}>
+    <div data-no-lead>
+      <h1 class="text-[2.4rem] leading-[1.04] text-balance sm:text-5xl">Nothing sent yet</h1>
+      <p class="mt-5 text-lg">This page opens after you send us a form. We don't have your details yet.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact" class={`${pill} bg-btn text-btn-fg hover:bg-brand hover:text-void`}>Go to the form</a>
+      </div>
+    </div>
+
+    <div data-has-lead hidden>
+      <h1 class="text-[2.4rem] leading-[1.04] text-balance sm:text-5xl" tabindex="-1" data-thanks>Thank you</h1>
+      <p class="mt-5 text-lg" data-for="contact">We have your message, and we'll reply by email or on WhatsApp.</p>
+      <p class="mt-5 text-lg" data-for="switch" hidden>We have your store link. Your video comes on WhatsApp within 24 hours.</p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={whatsappLink()} data-chat target="_blank" rel="noopener" class={`${pill} bg-[#25d366] text-[#08080a] hover:bg-[#1fbd5a]`}>
+          Chat with us on WhatsApp now
+        </a>
+        {
+          teardown.calendarUrl && (
+            <a href={teardown.calendarUrl} target="_blank" rel="noopener" class={`${pill} border border-slate-400 text-ink-deep hover:border-ink-deep`}>
+              Book a 20-minute call
+            </a>
+          )
+        }
+      </div>
+
+      <form class="glass mt-12 rounded-2xl p-6 sm:p-8" method="dialog" data-extra>
+        <h2 class="font-sans text-xl leading-tight font-bold tracking-normal normal-case">Two quick questions, if you like</h2>
+        <p class="text-muted mt-2">They help us prepare. Skip them if you're in a hurry.</p>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="ty-spend" class={label}>Monthly ad spend</label>
+            <select id="ty-spend" name="ad_spend" class={field}>
+              <option value="">Choose one</option>
+              {spend.map(s => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="ty-goal" class={label}>Main goal</label>
+            <select id="ty-goal" name="main_goal" class={field}>
+              <option value="">Choose one</option>
+              {goals.map(g => <option value={g}>{g}</option>)}
+            </select>
+          </div>
+        </div>
+        <button type="submit" class={`${pill} mt-6 bg-btn text-btn-fg hover:bg-brand hover:text-void`}>Send answers</button>
+        <p class="mt-4 font-semibold" role="status" data-extra-note></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { LEAD_KEY, postLead, store, type SavedLead } from '../scripts/leads';
+
+  document.addEventListener('astro:page-load', () => {
+    const page = document.querySelector<HTMLElement>('[data-thank-you]');
+    const lead: SavedLead | null = store.get(LEAD_KEY);
+    if (!page || !lead?.id) return;
+
+    page.querySelector<HTMLElement>('[data-no-lead]')!.hidden = true;
+    page.querySelector<HTMLElement>('[data-has-lead]')!.hidden = false;
+    page.querySelectorAll<HTMLElement>('[data-for]').forEach(p => (p.hidden = p.dataset.for !== lead.source));
+    const title = page.querySelector<HTMLElement>('[data-thanks]')!;
+    const first = lead.name.split(/\s+/)[0];
+    if (first) title.textContent = `Thank you, ${first}`;
+    title.focus({ preventScroll: true });
+    if (lead.whatsapp) page.querySelector<HTMLAnchorElement>('[data-chat]')!.href = lead.whatsapp;
+
+    const form = page.querySelector<HTMLFormElement>('[data-extra]')!;
+    const note = form.querySelector<HTMLElement>('[data-extra-note]')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const ad_spend = String(data.get('ad_spend') ?? '');
+      const main_goal = String(data.get('main_goal') ?? '');
+      if (!ad_spend && !main_goal) {
+        note.textContent = 'Choose at least one answer first.';
+        return;
+      }
+      if (button.disabled) return;
+      button.disabled = true;
+      note.textContent = 'Sending…';
+      const saved = await postLead(page.dataset.endpoint ?? '', { type: 'details', lead_id: lead.id, ad_spend, main_goal });
+      note.textContent = saved
+        ? 'Got it, thank you.'
+        : "We couldn't save your answers. Your first message is safe, and you can tell us the rest on WhatsApp.";
+      button.disabled = Boolean(saved);
+    });
+  });
+</script>

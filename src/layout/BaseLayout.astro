@@ -1,6 +1,7 @@
 ---
 import Navbar from '@sections/Navbar.astro';
 import Footer from '@sections/Footer.astro';
+import FloatingActions from '@common/FloatingActions.astro';
 import { ClientRouter } from 'astro:transitions';
 import { SEO, type Props as SEOProps } from 'astro-seo';
 import type { WithContext, Thing } from 'schema-dts';
@@ -197,6 +198,8 @@ const breadcrumbs = seo?.noindex ? null : breadcrumbSchema(canonical, title);
     </main>
 
     <Footer />
+
+    <FloatingActions />
 
     <script>
       // Motion engine: scroll reveals, number count-ups and the cursor

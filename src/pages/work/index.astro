@@ -1,0 +1,84 @@
+---
+export const prerender = true;
+import BaseLayout from '@layout/BaseLayout.astro';
+import CTA from '@sections/CTA.astro';
+import { caseStudies } from '@/data/site';
+import { webPageSchema } from '@/data/schema';
+
+// /work: every case study, from the list in src/data/site.ts.
+const seo = {
+  title: 'Case Studies — Our Client Work | Webfluence',
+  description:
+    'Client projects by Webfluence: performance marketing, Shopify stores, CRM and WhatsApp automation, and AI tools.',
+};
+
+const schema = webPageSchema({
+  type: 'CollectionPage',
+  url: Astro.url.href,
+  name: 'Case studies',
+  description: seo.description,
+});
+---
+
+<BaseLayout seo={seo} schema={schema}>
+  <section class="wrap pt-14 pb-10 sm:pt-20" aria-labelledby="work-heading">
+    <p class="eyebrow" data-reveal>Our work</p>
+    <h1 id="work-heading" class="mt-6 text-[2.6rem] leading-[1.04] text-balance sm:text-6xl" data-reveal style="--i: 1">
+      Case studies
+    </h1>
+    <p class="section-description mt-5 max-w-2xl" data-reveal style="--i: 2">
+      What we built or ran for each client, and how we did it.
+    </p>
+  </section>
+
+  <section class="wrap pb-16 sm:pb-20" aria-label="All case studies">
+    <ul class="grid gap-6 sm:grid-cols-2 lg:gap-8">
+      {
+        caseStudies.map((study, i) => (
+          <li data-reveal style={`--i: ${i % 2}`}>
+            <a href={study.href} class="work-card glass group flex h-full flex-col overflow-hidden rounded-2xl">
+              <img
+                src={study.image}
+                alt={study.imageAlt}
+                width="800"
+                height="500"
+                loading={i < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="aspect-[16/10] w-full object-cover object-top"
+              />
+              <span class="flex grow flex-col p-6 sm:p-7">
+                <span class="text-muted text-sm font-semibold">
+                  {study.client} · {study.tag}
+                </span>
+                <h2 class="work-title mt-3">{study.title}</h2>
+                <span class="text-accent mt-auto pt-5 text-sm font-bold">Read the case study</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .work-card {
+    transition: transform 0.3s ease;
+  }
+
+  .work-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .work-title {
+    font-family: var(--font-sans);
+    font-size: 1.35rem;
+    font-stretch: 100%;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+</style>

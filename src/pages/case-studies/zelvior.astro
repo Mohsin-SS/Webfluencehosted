@@ -5,6 +5,7 @@ export const prerender = true;
  * Route: /case-studies/zelvior
  */
 import BaseLayout from '@layout/BaseLayout.astro';
+import { whatsappLink } from '@/data/business';
 import { caseStudySchema } from '@/data/schema';
 import StatusChip from '../../components/case-study/StatusChip.astro';
 import { zelvior as z } from '../../data/zelvior-case-study';
@@ -22,7 +23,7 @@ const structuredData = caseStudySchema({
   image: '/case-studies/zelvior/regent-model.jpg',
   client: { name: 'Zelvior Official', url: 'https://zelviorofficial.pk' },
 });
-const wa = 'https://wa.me/923217555516?text=Shopify%20Ecommerce';
+const wa = whatsappLink('Shopify Ecommerce');
 const contact = '/contact';
 ---
 <BaseLayout seo={seo} schema={structuredData}>

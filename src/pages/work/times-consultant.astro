@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import BaseLayout from '@layout/BaseLayout.astro';
+import { whatsappLink } from '@/data/business';
 import Button from '@ui/Button.astro';
 import Icon from '@ui/icons/Icon.astro';
 import { caseStudySchema } from '@/data/schema';
@@ -52,7 +53,7 @@ const slides = [
       <div class="mt-10 flex flex-col justify-center gap-5 sm:flex-row">
         <Button href="/contact" variant="primary">Book a Consultation</Button>
         <Button
-          href="https://wa.me/923217555516?text=CRM"
+          href={whatsappLink('CRM')}
           variant="secondary"
           target="_blank"
           rel="noopener"
@@ -297,7 +298,7 @@ const slides = [
       <div class="mt-8 flex flex-col justify-center gap-5 sm:flex-row">
         <Button href="/contact" variant="primary">Book a Consultation</Button>
         <Button
-          href="https://wa.me/923217555516?text=CRM"
+          href={whatsappLink('CRM')}
           variant="secondary"
           target="_blank"
           rel="noopener"

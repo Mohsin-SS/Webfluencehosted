@@ -1,0 +1,157 @@
+---
+// The free teardown page, /switch. Built only while teardown.live is true in
+// src/data/offer.ts; until then the address does not exist.
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@layout/BaseLayout.astro';
+import LeadForm from '@ui/forms/LeadForm.astro';
+import { teardown } from '@/data/offer';
+import { webPageSchema } from '@/data/schema';
+
+export const prerender = true;
+export const getStaticPaths = (() =>
+  teardown.live ? [{ params: { offer: teardown.path.slice(1) } }] : []) satisfies GetStaticPaths;
+
+const promise =
+  'We record a 5-minute video showing what your store and ads are losing, and why. Free.';
+
+const seo = {
+  title: 'Burned by Your Last Agency? Free Store & Ads Teardown | Webfluence',
+  description: promise,
+};
+
+const schema = webPageSchema({
+  url: Astro.url.href,
+  name: 'Free store and ads teardown',
+  description: promise,
+});
+
+const plan = [
+  { month: 'Month 1', title: 'Fix what leaks', text: 'We fix your tracking, your store and your ad account.' },
+  { month: 'Month 2', title: 'Test what sells', text: 'We test offers and creatives to find what your buyers respond to.' },
+  { month: 'Month 3', title: 'Back what works', text: 'We put budget behind the offers and creatives that worked.' },
+];
+
+const keep = [
+  { title: 'You own every account', text: 'The store, the ad accounts and the data stay yours, during and after our work.' },
+  { title: 'One report a week', text: 'What we did, what it brought in, and what we do next.' },
+];
+
+const field =
+  'w-full rounded-lg border border-slate-400 bg-card-2 px-4 py-3 text-ink-deep placeholder:text-muted outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent focus:ring-[3px] focus:ring-accent/40';
+const label = 'mb-2 block text-left text-sm font-bold text-slate-700';
+---
+
+<BaseLayout seo={seo} schema={schema}>
+  <section class="wrap grid items-center gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-24" aria-labelledby="offer-heading">
+    <div>
+      <h1 id="offer-heading" class="offer-title">
+        Burned by your last agency? <span class="text-accent">Start here.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-[1.6] sm:text-xl">{promise}</p>
+    </div>
+
+    <div id="teardown" class="glass scroll-mt-28 rounded-2xl p-5 sm:p-8">
+      <LeadForm
+        source="switch"
+        intro={teardown.whatsappMessage}
+        button={teardown.buttonText}
+        buttonWhatsapp={teardown.buttonText}
+      >
+        <div>
+          <label for="sw-store" class={label}>Your store link</label>
+          <input id="sw-store" name="store" type="text" inputmode="url" autocapitalize="none" spellcheck="false" required maxlength="300" placeholder="yourstore.com" autocomplete="url" class={field} data-label="Store" />
+        </div>
+        <div>
+          <label for="sw-name" class={label}>Your name</label>
+          <input id="sw-name" name="name" type="text" required maxlength="120" autocomplete="name" class={field} data-label="Name" />
+        </div>
+        <div>
+          <label for="sw-phone" class={label}>WhatsApp number</label>
+          <input id="sw-phone" name="phone" type="tel" required maxlength="30" placeholder="0300 1234567" autocomplete="tel" class={field} data-label="WhatsApp" />
+        </div>
+        <p slot="under-button" class="text-ink-deep text-center font-medium">{teardown.promise}</p>
+      </LeadForm>
+    </div>
+  </section>
+
+  <section class="bg-panel py-16 sm:py-24" aria-labelledby="plan-heading">
+    <div class="wrap">
+      <h2 id="plan-heading" class="section-title">The 3-Month Growth Plan</h2>
+      <p class="section-description mt-4 max-w-2xl">
+        If you want us to do the work after the video, this is the order we do it in.
+      </p>
+      <ol class="mt-10 grid gap-8 md:grid-cols-3">
+        {
+          plan.map(step => (
+            <li class="border-brand border-t-2 pt-5">
+              <p class="text-accent font-bold">{step.month}</p>
+              <h3 class="text-ink-deep mt-2 text-xl font-bold">{step.title}</h3>
+              <p class="mt-2 leading-relaxed">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      {teardown.price && <p class="text-ink-deep mt-10 text-lg font-bold">{teardown.price}</p>}
+    </div>
+  </section>
+
+  <section class="wrap py-16 sm:py-24" aria-labelledby="keep-heading">
+    <h2 id="keep-heading" class="section-title">What you keep</h2>
+    <ul class="mt-10 grid gap-8 md:grid-cols-2">
+      {
+        keep.map(item => (
+          <li>
+            <h3 class="text-ink-deep text-xl font-bold">{item.title}</h3>
+            <p class="mt-2 max-w-md leading-relaxed">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    teardown.results.length > 0 && (
+      <section class="wrap pb-16 sm:pb-24" aria-labelledby="proof-heading">
+        <h2 id="proof-heading" class="section-title">Before and after</h2>
+        <ul class="mt-10 grid gap-6 md:grid-cols-2">
+          {teardown.results.map(r => (
+            <li class="glass rounded-2xl p-6">
+              <p class="font-bold">{r.business}</p>
+              <p class="text-ink-deep mt-3 text-2xl font-bold">
+                {r.metric}: {r.before} to {r.after}
+              </p>
+              <p class="text-muted mt-2">{r.period}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="wrap pb-20 sm:pb-28" aria-labelledby="close-heading">
+    <div class="glass rounded-2xl px-6 py-14 text-center sm:px-12">
+      <h2 id="close-heading" class="section-title">See what you're losing</h2>
+      <a
+        href="#teardown"
+        class="bg-btn text-btn-fg hover:bg-brand hover:text-void mt-8 inline-flex min-h-12 items-center rounded-full px-7 text-[0.95rem] font-bold tracking-[0.02em] uppercase transition-colors duration-300"
+        >{teardown.buttonText}</a
+      >
+      <p class="text-ink mt-4">{teardown.promise}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .offer-title {
+    /* "BURNED BY YOUR" must fit a 360px phone. */
+    font-size: min(2.6rem, 9vw);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 1024px) {
+    .offer-title {
+      font-size: clamp(3rem, 4.6vw, 4.25rem);
+    }
+  }
+</style>

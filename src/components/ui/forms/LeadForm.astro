@@ -1,0 +1,85 @@
+---
+// Shell shared by every enquiry form: spam trap, submit button, and the notes
+// for "WhatsApp opened" and "could not save". Fields go in the slot; give each
+// one a data-label so it also reads well in WhatsApp. How it sends:
+// src/scripts/leads.ts. Where it sends: leads.endpoint in src/data/business.ts.
+import { business, leads, phoneE164 } from '@/data/business';
+
+interface Props {
+  source: string;
+  /** First line of the WhatsApp message. */
+  intro: string;
+  button: string;
+  /** Button text while there is no server and the form opens WhatsApp. */
+  buttonWhatsapp?: string;
+}
+
+const { source, intro, button, buttonWhatsapp = 'Send on WhatsApp' } = Astro.props;
+const saves = leads.endpoint !== '';
+const link = 'text-accent font-semibold underline underline-offset-4';
+---
+
+{/* method="dialog": without JavaScript nothing is sent, and what was typed
+    never ends up in the page address. */}
+<form
+  class="lead-form flex flex-col gap-6"
+  method="dialog"
+  data-lead-form
+  data-source={source}
+  data-intro={intro}
+  data-endpoint={leads.endpoint}
+  data-whatsapp={phoneE164.slice(1)}
+  data-email={business.email}
+>
+  <slot />
+
+  {/* Spam trap: people never see it, bots fill it in. The server saves such a
+      lead marked as spam instead of dropping it. */}
+  <div class="absolute -left-[9999px] size-px overflow-hidden" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="wf_ref" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="mt-2 flex flex-col items-center gap-3">
+    <button
+      type="submit"
+      class="bg-btn text-btn-fg hover:bg-brand hover:text-void aria-disabled:opacity-60 inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[0.95rem] font-bold tracking-[0.02em] uppercase transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5"
+    >
+      <span data-button-label>{saves ? button : buttonWhatsapp}</span>
+    </button>
+    <slot name="under-button" />
+    <p class="text-muted text-center text-sm">
+      {
+        !saves && (
+          <Fragment>
+            Opens WhatsApp with your details typed in. We get them when you press send there.
+            Prefer email? Write to{' '}
+            <a href={`mailto:${business.email}`} class="hover:text-accent underline underline-offset-2">{business.email}</a>.{' '}
+          </Fragment>
+        )
+      }
+      See our <a href="/privacy-policy" class="hover:text-accent underline underline-offset-2">privacy policy</a>.
+    </p>
+  </div>
+
+  <div data-note="opened" hidden tabindex="-1" role="status" class="border-brand bg-card-2 text-ink-deep rounded-lg border-l-4 p-4">
+    <p><strong>One step left: press send in WhatsApp.</strong> We only get your details once you do.</p>
+    <p class="mt-2">
+      WhatsApp didn't open? <a data-wa href="#" target="_blank" rel="noopener" class={link}>Open it again</a> or{' '}
+      <a data-mail href="#" class={link}>send it by email</a>.
+    </p>
+  </div>
+  <div data-note="error" hidden tabindex="-1" role="alert" class="border-accent bg-card-2 text-ink-deep rounded-lg border-l-4 p-4">
+    <p><strong>We couldn't confirm that this was sent.</strong> Everything you typed is still here, so please try again.</p>
+    <p class="mt-2">
+      Or <a data-wa href="#" target="_blank" rel="noopener" class={link}>send it on WhatsApp</a>, or{' '}
+      <a data-mail href="#" class={link}>by email</a>.
+    </p>
+  </div>
+  <noscript>
+    <p class="text-center">This form needs JavaScript. Please call or WhatsApp {business.phone}, or email {business.email}.</p>
+  </noscript>
+</form>
+
+<script>
+  import '../../../scripts/leads';
+</script>

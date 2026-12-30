@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import BaseLayout from '@layout/BaseLayout.astro';
+import { whatsappLink } from '@/data/business';
 import { caseStudySchema } from '@/data/schema';
 
 const pageTitle = "The Carology Case Study — AI Car Customiser | Webfluence";
@@ -9,7 +10,7 @@ const pageDescription =
 
 const liveUrl = "https://thecarologyinc.com/pages/ai-car-customizer";
 const contactUrl = "/contact";
-const whatsappUrl = "https://wa.me/923217555516?text=AI%20Car%20Customiser";
+const whatsappUrl = whatsappLink('AI Car Customiser');
 const img = "/case-studies/carology";
 
 const highlights = [

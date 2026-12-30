@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { canonicalUrl } from '@/data/business';
+import { teardown } from '@/data/offer';
 
 // Builds /sitemap.xml from the page files in src/pages, plus any support
 // articles and reference docs. Left out: the 404 page, dynamic route
@@ -15,6 +16,7 @@ const EXCLUDE = [
   // noindex pages: placeholder or template content (see each page's seo).
   /^\/products\/$/,
   /^\/support\/sample-spreadsheets$/,
+  /^\/thank-you$/,
 ];
 
 // Listing pages that are noindex while their collection is empty.
@@ -66,6 +68,7 @@ export const GET: APIRoute = async () => {
 
   const paths = [
     ...staticPaths,
+    ...(teardown.live ? [teardown.path] : []),
     ...(await collectionPaths('articles', '/support/articles')),
     ...(await collectionPaths('reference', '/support/reference')),
   ];

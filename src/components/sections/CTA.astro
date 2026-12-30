@@ -1,6 +1,7 @@
 ---
 import Button from '@ui/Button.astro';
 import { business, phoneE164 } from '@/data/business';
+import { primaryCta } from '@/data/offer';
 
 // Call-to-action box from the Nexera design (dark card, Bebas title).
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 const {
   title = 'Ready to start your next project?',
   subTitle = 'Tell us what you want to build or grow, and our team will map out the software or marketing plan to get you there.',
-  cta = { text: 'Book a consultation', href: '/contact' },
+  cta = primaryCta({ text: 'Book a consultation', href: '/contact' }),
 } = Astro.props;
 ---
 

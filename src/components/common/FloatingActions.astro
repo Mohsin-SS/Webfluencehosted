@@ -1,0 +1,102 @@
+---
+// Contact buttons that stay on screen on every page (BaseLayout).
+// - Always: "WhatsApp us", bottom right, with a message already typed.
+// - Once the teardown offer is live, phones get a bar with both buttons (on
+//   larger screens the teardown button is in the navbar, which also stays).
+import { whatsappLink } from '@/data/business';
+import { teardown, teardownWhatsapp } from '@/data/offer';
+
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const onOffer = path === teardown.path || path === '/thank-you';
+const bar = teardown.live && !onOffer;
+const href = onOffer ? teardownWhatsapp : whatsappLink();
+---
+
+<div class:list={['wf-float', { 'wf-bar': bar }]}>
+  {bar && <a href={teardown.path} class="wf-offer">{teardown.buttonText}</a>}
+  <a href={href} class="wf-wa" target="_blank" rel="noopener" data-whatsapp-button>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.59-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42" /></svg>
+    <span>WhatsApp us</span>
+  </a>
+</div>
+
+<style>
+  .wf-float {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .wf-float a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.15rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+  }
+
+  /* WhatsApp green with Void text: 9.6:1. */
+  .wf-wa {
+    background: #25d366;
+    color: #08080a;
+    box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.45);
+  }
+
+  .wf-wa svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: none;
+  }
+
+  .wf-float a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .wf-offer {
+    display: none !important;
+    background: var(--color-brand);
+    color: #08080a;
+  }
+
+  @media (max-width: 1023px) {
+    .wf-bar {
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem max(0.6rem, env(safe-area-inset-bottom));
+      background: rgb(8 8 10 / 0.94);
+      border-top: 1px solid rgb(243 239 233 / 0.16);
+      font-size: min(0.875rem, 3.7vw);
+    }
+
+    .wf-bar a {
+      flex: 1 1 auto;
+      padding: 0 0.6rem;
+      box-shadow: none;
+    }
+
+    .wf-bar .wf-offer {
+      display: inline-flex !important;
+    }
+
+    /* Out of the way while someone is typing in a form. */
+    :global(body:has(form :is(input, textarea, select):focus)) .wf-float {
+      display: none;
+    }
+  }
+
+  @media print {
+    .wf-float {
+      display: none;
+    }
+  }
+</style>
