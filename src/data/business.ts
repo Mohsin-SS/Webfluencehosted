@@ -12,7 +12,7 @@ export const business = {
   logo: `${SITE_URL}/icon-512.png`,
   image: `${SITE_URL}/social-webfluence.png`,
   email: 'info@webfluence.tech',
-  phone: '+92 321 7555516',
+  phone: '+92 324 4477757',
   address: {
     streetAddress: 'CCA 2, DHA Phase 6',
     addressLocality: 'Lahore',
