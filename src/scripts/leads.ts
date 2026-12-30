@@ -205,12 +205,24 @@ async function submit(form: HTMLFormElement, channel?: string) {
   navigate('/thank-you');
 }
 
+/** Hides the floating contact buttons while the form's own send buttons are on
+ *  screen, so they never cover them. */
+function clearTheWay(form: HTMLFormElement) {
+  const floating = document.querySelector<HTMLElement>('.wf-float');
+  const send = form.querySelector('button[type="submit"]')?.parentElement;
+  if (!floating || !send || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entry]) => {
+    floating.style.visibility = entry.isIntersecting ? 'hidden' : '';
+  }).observe(send);
+}
+
 document.addEventListener('astro:page-load', () => {
   rememberSource();
   document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach(form => {
     if (form.dataset.ready) return;
     form.dataset.ready = '1';
     form.dataset.shownAt = String(Date.now());
+    clearTheWay(form);
     // Pre-select the service from ?service= (used by the free-audit buttons).
     const wanted = new URLSearchParams(location.search).get('service');
     const select = form.querySelector<HTMLSelectElement>('select[name="service"]');
