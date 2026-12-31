@@ -135,7 +135,7 @@ const clauses = [
                   <li>
                     <strong>Meta Pixel.</strong> It tells Meta which pages you visit and whether you contacted us, so
                     we can measure and improve our Facebook and Instagram ads.
-                    {leads.endpoint && ' When you send a form, our server also tells Meta, with your phone number, email and name in scrambled (hashed) form, so Meta can match it to an ad.'}
+                    {/* When the server also sends leads to Meta (Conversions API), say so here: it shares hashed contact details. */}
                   </li>
                 )
               }

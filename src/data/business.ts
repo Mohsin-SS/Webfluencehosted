@@ -80,7 +80,7 @@ export const google = {
  * Public by design, like the Google ID.
  */
 export const meta = {
-  pixelId: '',
+  pixelId: '3046646735688001',
 };
 
 /** One-line address, as shown in the footer. */
